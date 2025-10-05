@@ -1,0 +1,364 @@
+:root {
+  --primary: #0c1d51;
+  --bg: #ffffff;
+  --ungu: #725cad;
+  --biru: #8ccdeb;
+  --kuning: #ffe3a9;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+/* body */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--bg);
+}
+
+.hero h1 {
+  font-size: 67px;
+  font-weight: 800;
+  color: #0a1a44;
+  margin-bottom: 50px;
+  line-height: 1.1;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0px;
+}
+
+.hero-image img {
+  max-width: 700px;
+  width: 80%;
+  height: auto;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px 50px 10px 20px;
+  border: 1px solid var(--biru);
+  border-radius: 30px;
+  background: #fff;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 150px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  /* padding: 14px 50px 14px 20px; */
+}
+
+.search-btn {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Filter Popup */
+.filter-box {
+  max-width: 600px;
+  width: 90%;
+  margin: -12px auto;
+  padding: 20px;
+  border: 1px solid var(--biru);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.filter-section {
+  margin-bottom: 15px;
+}
+
+.filter-section h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#filterBox .tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#filterBox .tag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+#filterBox .tag:active {
+  transform: scale(0.95);
+  background: var(--biru);
+  color: white;
+}
+
+#filterBox .tag.selected {
+  background: var(--biru);
+  color: white;
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.4);
+}
+
+#filterBox .tag.disabled {
+  pointer-events: none;
+}
+
+.red {
+  background: #c62828;
+}
+.blue {
+  background: #0288d1;
+}
+.yellow {
+  background: #fbc02d;
+}
+.purple {
+  background: #7b1fa2;
+}
+.green {
+  background: #2e7d32;
+}
+.teal {
+  background: #00897b;
+}
+.orange {
+  background: #ef6c00;
+}
+.pink {
+  background: #ad1457;
+}
+.brown {
+  background: #5d4037;
+}
+.gray {
+  background: #9e9e9e;
+}
+
+.hidden {
+  display: none;
+}
+
+/* input filter */
+/* Container buat filter terpilih di dalam search box */
+#selected-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  /* padding-left: 10px; */
+}
+
+/* Chip filter */
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Tombol hapus chip */
+.filter-chip button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Content */
+.content {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  border-bottom: 3px solid var(--biru);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--biru);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.card-tags {
+  margin-bottom: 20px;
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.card-tags .tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.3);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: start;
+  gap: 30px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--biru);
+  left: 0;
+}
+
+.footer-item a {
+  color: #666;
+}
+.footer-item .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  gap: 10px;
+}
+
+.btn-more {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--primary);
+  align-self: flex-end;
+  font-size: 15px;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  font-weight: 600;
+}
+
+.pagination span {
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination .active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.ellipsis-multi-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* jumlah baris maksimal */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 500px; /* boleh atur lebar */
+}
+
+.ellipsis-multi-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 5; /* jumlah baris maksimal */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 500px; /* boleh atur lebar */
+}
+
+/* responsive */
+
+/* laptop */
+@media (max-width: 1366px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+/* tablet */
+@media (max-width: 768px) {
+  html {
+    font-size: 62.5%;
+  }
+}
+
+/* mobile */
+@media (max-width: 450px) {
+  html {
+    font-size: 55%;
+  }
+}
