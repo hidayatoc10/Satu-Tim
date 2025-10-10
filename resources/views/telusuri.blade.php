@@ -177,7 +177,7 @@
                         <span class="flex items-center gap-1"><i data-feather="user"></i>
                             {{ $item->kapasitas_tim }}</span>
                     </div>
-                    <a href="#" class="text-sm font-semibold text-[#0c1d51] hover:text-blue-600">Selengkapnya
+                    <a href="{{ route('artikel.detail', $item->id) }}" class="text-sm font-semibold text-[#0c1d51] hover:text-blue-600">Selengkapnya
                         »</a>
                 </div>
             @empty

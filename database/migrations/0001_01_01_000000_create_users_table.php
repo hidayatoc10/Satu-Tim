@@ -19,15 +19,17 @@ return new class extends Migration
             $table->string('nim')->unique();
             $table->string('password');
             $table->string('profile_picture')->nullable();
-            $table->enum('bidang', ['Pendidikan', 'Sains', 'Teknologi', 'Bahasa', 'Sosial', 'Ekonomi']);
 
-            // tambahan field baru
+            // HAPUS ->change()
+            $table->json('bidang')->nullable();
+
             $table->text('deskripsi_diri')->nullable();
             $table->json('riwayat_prestasi')->nullable();
             $table->string('kontak')->nullable();
 
             $table->timestamps();
         });
+
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();

@@ -26,7 +26,8 @@ class ProfilController extends Controller
 
         $data = $request->validate([
             'deskripsi_diri' => 'nullable|string',
-            'bidang' => 'required|in:Pendidikan,Sains,Teknologi,Bahasa,Sosial,Ekonomi',
+            'bidang' => 'required|array',
+            'bidang.*' => 'in:Pendidikan,Sains,Teknologi,Bahasa,Sosial,Ekonomi',
             'kontak' => 'nullable|email',
             'riwayat_prestasi' => 'nullable|array',
             'riwayat_prestasi.*.rank' => 'nullable|string',
@@ -34,7 +35,7 @@ class ProfilController extends Controller
             'riwayat_prestasi.*.event' => 'nullable|string',
         ]);
 
-        // Tidak perlu json_encode, karena model User sudah auto-cast JSON <-> array
+        // Simpan bidang sebagai array (akan otomatis di-cast jadi JSON di model)
         $user->update($data);
 
         return redirect()->route('profile.show')->with('success', 'Profil berhasil diperbarui!');

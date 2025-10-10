@@ -13,13 +13,11 @@
     {{-- Sidebar --}}
     <aside id="sidebar"
         class="fixed top-0 left-0 w-[230px] min-h-screen bg-white border-r border-gray-200 p-5 z-50 shadow-lg">
-         <div class="flex items-center justify-between mb-6">
-    <!-- Logo -->
-    <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="w-[100px] h-[100px] object-contain">
+        <div class="flex items-center justify-between mb-6">
+            <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="w-[100px] h-[100px] object-contain">
+            <button class="lg:hidden text-xl" onclick="toggleSidebar()">✖</button>
+        </div>
 
-    <!-- Tombol close, hanya muncul di mobile -->
-    <button class="lg:hidden text-xl" onclick="toggleSidebar()">✖</button>
-</div>
         <ul class="space-y-3">
             <li><a href="{{ route('dashboard') }}"
                     class="block px-3 py-2 rounded-md hover:bg-[#6c63ff] hover:text-white">Beranda</a></li>
@@ -38,10 +36,22 @@
                 <h1 class="text-2xl font-bold text-indigo-900 mb-2">{{ $content->judul }}</h1>
                 <p class="text-gray-600 mb-4">{{ $content->deskripsi_singkat }}</p>
 
-                {{-- Tag --}}
-                <div class="flex flex-wrap gap-2 mb-4">
-                    <span class="px-3 py-1 text-sm rounded-full bg-purple-600 text-white">{{ $content->jenis }}</span>
-                    <span class="px-3 py-1 text-sm rounded-full bg-indigo-500 text-white">{{ $content->bidang }}</span>
+                {{-- Tag (Perbaikan) --}}
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    {{-- Jenis konten --}}
+                    <span class="px-4 py-1 text-sm font-semibold rounded-full bg-purple-600 text-white">
+                        {{ $content->jenis }}
+                    </span>
+
+                    {{-- Bidang Peminatan --}}
+                    @if (!empty($content->user->bidang) && is_array($content->user->bidang))
+                        @foreach ($content->user->bidang as $b)
+                            <span
+                                class="px-3 py-1 bg-purple-500 text-white text-sm rounded-full">{{ $b }}</span>
+                        @endforeach
+                    @else
+                        <p class="text-sm text-gray-500">Tidak ada bidang peminatan.</p>
+                    @endif
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -75,12 +85,10 @@
                             @elseif($isFull)
                                 <div class="text-center bg-red-100 border border-red-300 rounded-lg p-3">
                                     <p class="font-bold text-red-600 text-lg">SUDAH FULL</p>
-                                    <p class="text-sm text-gray-600">Maaf, jumlah partner untuk proyek ini sudah
-                                        mencapai batas maksimal.</p>
+                                    <p class="text-sm text-gray-600">Maaf, jumlah partner untuk proyek ini sudah mencapai batas maksimal.</p>
                                 </div>
                             @elseif($isMember)
-                                <p class="font-semibold text-green-600 text-center">Kamu sudah bergabung di proyek ini.
-                                </p>
+                                <p class="font-semibold text-green-600 text-center">Kamu sudah bergabung di proyek ini.</p>
                             @else
                                 <form method="POST" action="{{ route('artikel.join', $content->id) }}">
                                     @csrf
@@ -96,7 +104,6 @@
                                 </form>
                             @endif
                         </div>
-
                     </div>
 
                     {{-- Kanan: Profil Pemilik --}}
@@ -109,9 +116,16 @@
                         </div>
 
                         <div>
-                            <h4 class="font-semibold text-gray-800 mb-2">Bidang Pemintan</h4>
-                            <span
-                                class="px-2 py-1 bg-purple-600 text-white text-xs rounded-full">{{ $content->user->bidang }}</span>
+                            <h4 class="font-semibold text-gray-800 mb-2">Bidang Peminatan</h4>
+                            <div class="flex flex-wrap gap-2">
+                                @if (!empty($content->user->bidang) && is_array($content->user->bidang))
+                                    @foreach ($content->user->bidang as $b)
+                                        <span class="px-3 py-1 bg-purple-500 text-white text-xs rounded-full">{{ $b }}</span>
+                                    @endforeach
+                                @else
+                                    <p class="text-sm text-gray-500">-</p>
+                                @endif
+                            </div>
                         </div>
 
                         <div>
@@ -143,7 +157,7 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            window.toggleSidebar = function() {
+            window.toggleSidebar = function () {
                 const sidebar = document.getElementById("sidebar");
                 sidebar.classList.toggle("-translate-x-full");
             };

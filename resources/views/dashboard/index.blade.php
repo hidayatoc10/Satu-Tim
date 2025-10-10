@@ -33,12 +33,12 @@
   -translate-x-full lg:translate-x-0 z-50 shadow-lg">
 
         <div class="flex items-center justify-between mb-6">
-    <!-- Logo -->
-    <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="w-[100px] h-[100px] object-contain">
+            <!-- Logo -->
+            <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="w-[100px] h-[100px] object-contain">
 
-    <!-- Tombol close, hanya muncul di mobile -->
-    <button class="lg:hidden text-xl" onclick="toggleSidebar()">✖</button>
-</div>
+            <!-- Tombol close, hanya muncul di mobile -->
+            <button class="lg:hidden text-xl" onclick="toggleSidebar()">✖</button>
+        </div>
 
         <!-- Overlay -->
         <h2 class="mb-8 text-[#111] text-xl font-semibold">Satu Tim</h2>
@@ -90,7 +90,8 @@
                     KOLABORASI <br> UNTUK <span class="text-[#FFD166]">PRESTASI</span>
                 </h1>
                 <p class="mt-4 text-base md:text-lg">
-                    Temukan rekan kolaborasi yang kamu dambakan selama ini! Karena setiap ide butuh seseorang yang sesuai juga
+                    Temukan rekan kolaborasi yang kamu dambakan selama ini! Karena setiap ide butuh seseorang yang
+                    sesuai juga
                 </p>
             </div>
             <div class="mt-10 lg:mt-0" data-aos="fade-left">
@@ -190,85 +191,89 @@
                 </div>
 
                 <!-- Body form dsb -->
-                <form action="{{ route('contents.store') }}" method="POST" class="p-6 space-y-6">
-    @csrf
-    <!-- Judul -->
-    <div>
-        <label class="block font-semibold mb-1">Judul</label>
-        <input type="text" name="judul"
-            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
-            placeholder="Masukkan judul" required>
-    </div>
+                <form action="{{ route('contents.store') }}" id="uploadForm" method="POST" class="p-6 space-y-6">
+                    @csrf
+                    <!-- Judul -->
+                    <div>
+                        <label class="block font-semibold mb-1">Judul</label>
+                        <input type="text" name="judul"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
+                            placeholder="Masukkan judul" required>
+                    </div>
 
-    <!-- Deskripsi -->
-    <div>
-        <label class="block font-semibold mb-1">Deskripsi singkat</label>
-        <textarea name="deskripsi_singkat"
-            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none resize-y"
-            rows="3" placeholder="Masukkan deskripsi singkat" required></textarea>
-    </div>
+                    <!-- Deskripsi -->
+                    <div>
+                        <label class="block font-semibold mb-1">Deskripsi singkat</label>
+                        <textarea name="deskripsi_singkat"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none resize-y"
+                            rows="3" placeholder="Masukkan deskripsi singkat" required></textarea>
+                    </div>
 
-    <!-- Waktu & Kapasitas -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-            <label class="block font-semibold mb-1">Waktu Pelaksanaan</label>
-            <input type="date" name="waktu_pelaksanaan"
-                class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none" required>
-        </div>
-        <div>
-            <label class="block font-semibold mb-1">Kapasitas Tim</label>
-            <input type="number" name="kapasitas_tim"
-                class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
-                placeholder="Masukkan jumlah orang" required>
-        </div>
-    </div>
+                    <!-- Waktu & Kapasitas -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-semibold mb-1">Waktu Pelaksanaan</label>
+                            <input type="date" name="waktu_pelaksanaan"
+                                class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-1">Kapasitas Tim</label>
+                            <input type="number" name="kapasitas_tim"
+                                class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
+                                placeholder="Masukkan jumlah orang" required>
+                        </div>
+                    </div>
 
-    <!-- Informasi tambahan -->
-    <div>
-        <label class="block font-semibold mb-1">Informasi tambahan</label>
-        <input type="text" name="informasi_tambahan"
-            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
-            placeholder="Masukkan informasi tambahan">
-    </div>
+                    <!-- Informasi tambahan -->
+                    <div>
+                        <label class="block font-semibold mb-1">Informasi tambahan</label>
+                        <input type="text" name="informasi_tambahan"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none"
+                            placeholder="Masukkan informasi tambahan">
+                    </div>
 
-    <!-- Jenis -->
-    <div>
-        <label class="block font-semibold mb-2">Jenis</label>
-        <div class="flex flex-wrap gap-3">
-            @foreach (['Kompetisi', 'Riset', 'Proyek'] as $jenis)
-                <label class="cursor-pointer">
-                    <input type="radio" name="jenis" value="{{ $jenis }}" class="hidden peer" required>
-                    <span
-                        class="peer-checked:bg-[#6c63ff] peer-checked:text-white
+                    <!-- Jenis -->
+                    <div>
+                        <label class="block font-semibold mb-2">Jenis</label>
+                        <div class="flex flex-wrap gap-3">
+                            @foreach (['Kompetisi', 'Riset', 'Proyek'] as $jenis)
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="jenis" value="{{ $jenis }}"
+                                        class="hidden peer" required>
+                                    <span
+                                        class="peer-checked:bg-[#6c63ff] peer-checked:text-white
              bg-gray-100 text-gray-700 px-4 py-1 rounded-full transition cursor-pointer">
-                        {{ $jenis }}
-                    </span>
-                </label>
-            @endforeach
-        </div>
-    </div>
+                                        {{ $jenis }}
+                                    </span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
 
-    <!-- Bidang -->
-    <div>
-        <label class="block font-semibold mb-2">Bidang</label>
-        <select name="bidang" required
-            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none">
-            <option value="">Pilih Bidang</option>
-            <option value="Pendidikan">Pendidikan</option>
-            <option value="Sains">Sains</option>
-            <option value="Teknologi">Teknologi</option>
-            <option value="Bahasa">Bahasa</option>
-            <option value="Sosial">Sosial</option>
-            <option value="Ekonomi">Ekonomi</option>
-        </select>
-    </div>
+                    <!-- Bidang -->
+                    <div>
+                        <label class="block font-semibold mb-2">Bidang</label>
+                        <select name="bidang" required
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none">
+                            <option value="">Pilih Bidang</option>
+                            <option value="Pendidikan">Pendidikan</option>
+                            <option value="Sains">Sains</option>
+                            <option value="Teknologi">Teknologi</option>
+                            <option value="Bahasa">Bahasa</option>
+                            <option value="Sosial">Sosial</option>
+                            <option value="Ekonomi">Ekonomi</option>
+                        </select>
+                    </div>
 
-    <div class="px-6 py-4">
-        <button type="submit" class="w-full bg-sky-500 text-white py-2 rounded-lg hover:bg-sky-600 transition">
-            Unggah
-        </button>
-    </div>
-</form>
+<div class="px-6 py-4">
+    <button type="button"
+        onclick="confirmUpload()"
+        class="w-full bg-sky-500 text-white py-2 rounded-lg hover:bg-sky-600 transition">
+        Unggah
+    </button>
+</div>
+                </form>
             </div>
         </div>
 
@@ -276,8 +281,70 @@
 
     <!-- AOS JS -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function confirmUpload() {
+    Swal.fire({
+        title: 'Konfirmasi Unggah',
+        html: `
+            <p class="text-gray-700 mb-3">
+                Apakah kamu yakin ingin mengunggah data ini?
+                Data yang sudah diunggah tidak dapat diubah dan dihapus.
+            </p>
+            <div class="flex items-center justify-center gap-2">
+                <input type="checkbox" id="confirmCheck" class="form-checkbox h-4 w-4 text-sky-500">
+                <label for="confirmCheck" class="text-sm text-gray-600">Saya yakin dan sudah memeriksa data saya</label>
+            </div>
+        `,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Unggah Sekarang',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#0ea5e9',
+        cancelButtonColor: '#6b7280',
+        allowOutsideClick: false,
+        preConfirm: () => {
+            const checkbox = document.getElementById('confirmCheck');
+            if (!checkbox.checked) {
+                Swal.showValidationMessage('Harap centang kotak persetujuan terlebih dahulu!');
+                return false;
+            }
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Sedang Mengunggah...',
+                text: 'Mohon tunggu sebentar.',
+                icon: 'info',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                    // ✅ submit form unggah, bukan form lain
+                    document.getElementById('uploadForm').submit();
+                }
+            });
+        }
+    });
+}
+
+</script>
+
     <script src="/js/style.js"></script>
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                title: 'Berhasil!',
+                text: "{{ session('success') }}",
+                icon: 'success',
+                confirmButtonColor: '#6c63ff',
+                confirmButtonText: 'Keren 😎'
+            });
+        </script>
+    @endif
+
 </body>
 
 </html>
-{{-- yaudah lah ya --}}

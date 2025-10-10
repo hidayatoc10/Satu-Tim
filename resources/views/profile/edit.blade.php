@@ -29,20 +29,22 @@
         </div>
 
         <!-- Bidang -->
-        <div class="mb-6">
-            <label class="block font-semibold text-blue-900 mb-2">Bidang Peminatan</label>
-            <div class="flex flex-wrap gap-3">
-                @foreach($bidangOptions as $b)
-                    <label>
-                        <input type="radio" name="bidang" value="{{ $b }}" class="hidden peer"
-                            {{ old('bidang', $user->bidang) == $b ? 'checked' : '' }}>
-                        <span class="px-4 py-2 border rounded-full text-blue-700 border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white cursor-pointer">
-                            {{ $b }}
-                        </span>
-                    </label>
-                @endforeach
-            </div>
-        </div>
+  <div class="mb-6">
+    <label class="block font-semibold text-blue-900 mb-2">Bidang Peminatan</label>
+    <div class="flex flex-wrap gap-3">
+        @foreach($bidangOptions as $b)
+            <label>
+                <input type="checkbox" name="bidang[]" value="{{ $b }}" class="hidden peer"
+                    {{ in_array($b, (array) old('bidang', $user->bidang ?? [])) ? 'checked' : '' }}>
+                <span class="px-4 py-2 border rounded-full text-blue-700 border-blue-500
+                    peer-checked:bg-blue-500 peer-checked:text-white cursor-pointer">
+                    {{ $b }}
+                </span>
+            </label>
+        @endforeach
+    </div>
+</div>
+
 
         <!-- Kontak -->
         <div class="mb-6">

@@ -36,22 +36,33 @@ class NotificationController extends Controller
         // Ambil data anggota terkait
         $relatedMember = $sender
             ? ContentMember::where('user_id', $sender->id)
-                ->whereHas('content', function ($q) use ($ownerId) {
-                    $q->where('user_id', $ownerId);
-                })
-                ->first()
+            ->whereHas('content', function ($q) use ($ownerId) {
+                $q->where('user_id', $ownerId);
+            })
+            ->first()
             : null;
 
         $notifData = [
             'name' => $sender->nama ?? 'Tidak diketahui',
             'education' => $sender->prodi ?? '-',
-            'categories' => [$sender->bidang ?? '-'],
+
+            // Decode JSON jika masih dalam bentuk string
+            'categories' => is_string($sender->bidang)
+                ? json_decode($sender->bidang, true)
+                : ($sender->bidang ?? ['-']),
+
             'description' => $sender->deskripsi_diri ?? 'Belum ada deskripsi.',
-            'achievements' => $sender->riwayat_prestasi ?? [],
+
+            // Decode JSON juga untuk riwayat prestasi
+            'achievements' => is_string($sender->riwayat_prestasi)
+                ? json_decode($sender->riwayat_prestasi, true)
+                : ($sender->riwayat_prestasi ?? []),
+
             'short_message' => $notification->pesan ?? '-',
             'profile_picture' => $sender->profile_picture ?? null,
             'status' => $relatedMember->status ?? 'pending',
         ];
+
 
         return view('notifications.shows', [
             'notification' => $notifData,

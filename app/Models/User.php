@@ -37,9 +37,10 @@ class User extends Authenticatable
      * @return array<string, string>
      */
     protected $casts = [
+        'bidang' => 'array',
         'riwayat_prestasi' => 'array',
         'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+        'password' => 'hashed',
     ];
 
     // Relasi

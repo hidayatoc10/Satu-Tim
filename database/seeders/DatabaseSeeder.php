@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
             'prodi' => 'Teknik Informatika',
             'password' => Hash::make('12345678'),
             'profile_picture' => 'storage/users/user1.png',
-            'bidang' => 'Teknologi',
+            'bidang' => ['Teknologi', 'Sains'], // 👈 bisa lebih dari satu
             'deskripsi_diri' => 'Saya mahasiswa dengan minat di bidang teknologi, aktif berorganisasi dan sering ikut kompetisi.',
             'riwayat_prestasi' => [
                 ['rank' => 'Juara 1', 'year' => '2025', 'event' => 'Olimpiade Matematika'],
@@ -34,7 +34,6 @@ class DatabaseSeeder extends Seeder
             'kontak' => 'johndoe@gmail.com',
         ]);
 
-
         $user2 = User::create([
             'nama' => 'Jane Smith',
             'jenis_kelamin' => 'Perempuan',
@@ -42,7 +41,7 @@ class DatabaseSeeder extends Seeder
             'prodi' => 'Pendidikan Matematika',
             'password' => Hash::make('87654321'),
             'profile_picture' => 'storage/users/user2.png',
-            'bidang' => 'Ekonomi',
+            'bidang' => ['Ekonomi', 'Pendidikan'],
             'deskripsi_diri' => 'Mahasiswi pendidikan matematika yang tertarik pada riset dan lomba akademik.',
             'riwayat_prestasi' => [
                 ['rank' => 'Juara 1', 'year' => '2025', 'event' => 'Olimpiade Matematika'],
@@ -59,7 +58,7 @@ class DatabaseSeeder extends Seeder
             'prodi' => 'Ilmu Komputer',
             'password' => Hash::make('654321'),
             'profile_picture' => 'storage/users/user1.png',
-            'bidang' => 'Pendidikan',
+            'bidang' => ['Pendidikan', 'Teknologi', 'Sosial'], // 👈 multi-bidang juga
             'deskripsi_diri' => 'Mahasiswi pendidikan Ilmu Komputer yang tertarik pada riset dan lomba akademik.',
             'riwayat_prestasi' => [
                 ['rank' => 'Juara 1', 'year' => '2025', 'event' => 'Olimpiade Matematika'],
